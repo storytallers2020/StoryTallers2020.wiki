@@ -23,11 +23,11 @@
 * email - почтовый адрес пользователя (если нужно подтверждение по почте, ну и для рекламы)
 
 ```
-    {
-        "Name": "SignUp",
-        "Login": "uniqueLogin",
-        "Pass": "pass",
-        "Email": "mail@mail.ru"
-   }
+{
+    "Name": "SignUp",
+    "Login": "uniqueLogin",
+    "Pass": "pass",
+    "Email": "mail@mail.ru"
+}
 ```
 
