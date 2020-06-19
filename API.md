@@ -249,6 +249,7 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
         }
     }
 }
+```
 
 ### Получить список локаций GetLocations  
 
@@ -268,6 +269,7 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
   * imageUrl : string - адрес картинки локации
   * description : string - описание сказки
 
+```
 {
     "location" : {
         "id" : "12345ghjk",
@@ -281,10 +283,10 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
     }
     ...
 }
+```
 
 
-# Не разобранное. Не смотреть. 
-
+# Не готовые запросы. 
 
 Добавить сказку AddStory  
 Добавить предложение AddSentence  
