@@ -188,11 +188,21 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
 
 **Ответ**  
 Поля: 
-* result : string- результат запроса. Значения success/failed
-* id : string- выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* name: string- название сказки
+* result : string - результат запроса. Значения success/failed
+* id : string - уникальный идентификатор сказки
+* name: string - название сказки
 * authors: string - список авторов через запятую (для обложки)
 * coverUrl: string - ссылка на файл обложки
+* location - параметры локации
+  * id : string - уникальный идентификатор локации
+  * imageUrl : string - адрес картинки локации
+  * description : string - описание сказки
+* SentencesOfTales - список предложений сказки
+  * sentence - предложение сказки
+    * id : string - уникальный идентификатор предложения
+    * step: int - шаг в игре (номер предложения в тексте)
+    * content : string - содержимое предложения. На первом этапе текст, на втором может быть адрес картинки, звука или видео
+    * contentType : string - тип содержимого.   text, picture, sound, video  
 
 ```
 {
@@ -210,26 +220,35 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
         }
         "SentencesOfTales" : {
             "sentence" : {
-                id: string
-                talesId: string
-                step: int (1..8 или больше)
-                content: string
-                contentType: ContentType
+                "id": "2222ab",
+                "character": {
+                    "id" : "5674ghy",
+                    "name": "Ведущий",
+                    "avatarUrl" : "http://..." 
+                },
+                "step" : 1,
+                "content" : "Жила была жадная девочка...",
+                "contentType" : "text"
             }
+            "sentence" : {
+                "id": "33322ab"
+                "character": {
+                    "id" : "3456hy",
+                    "name": "Девочка",
+                    "avatarUrl" : "http://..." 
+                },
+                "step" : 2
+                "content" : "И вовсе я не жадная"
+                "contentType" : "text"
+            }
+            ...
         }
     }
 
 # Не разобранное. Не смотреть. 
 
-
-GetLocations
-
-
----
-enum ContentType {
-  text,
-  picture, 
-  sound, 
-  video, 
-  ...
-}
+GetLocations  
+AddStory  
+AddSentence  
+UpdateStory  
+UpdateSentence  
