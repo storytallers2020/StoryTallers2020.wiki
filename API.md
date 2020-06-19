@@ -33,7 +33,7 @@ Post запрос.
 }
 ```
 
-**Ответ**
+**Ответ**  
 Поля: 
 * result : String - результат запроса. Значения success/failed
 * login : String - логин пользователя из запроса
@@ -59,7 +59,7 @@ Get Запрос.
 
 http://site/api/v1/login?login=uniqueLogin&pass=myPass
 
-**Ответ**
+**Ответ**  
 Поля: 
 * result : String - результат запроса. Значения success/failed
 * login : String - логин пользователя из запроса
@@ -88,7 +88,7 @@ Get Запрос.
 
 http://site/api/v1/getuserdata?userId=12345&tocken=2341kja9ue3ijadsf
 
-**Ответ**
+**Ответ**  
 Поля: 
 * result : String - результат запроса. Значения success/failed
 * nickName: string - Имя пользователя, под которым он будет виден себе и другим игрокам в системе (не персонаж)
@@ -114,7 +114,7 @@ Get Запрос.
 
 http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
 
-**Ответ**
+**Ответ**  
 Поля: 
 * result : String - результат запроса. Значения success/failed
 * nickName : string - Имя пользователя, под которым он будет виден себе и другим игрокам в системе (не персонаж)
@@ -135,10 +135,11 @@ http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
 }
 ```
 
-### Получение друзей : GetStories
-Получить список сказок по Id пользователя
-_(Продумать запрос популярных сказок, сказок на тему и т.п.)_
-_(Продумать запрос ограничения по возрасту)_
+### Получение списка сказок: GetStories
+
+Получить список сказок по Id пользователя  
+_(Продумать запрос популярных сказок, сказок на тему и т.п.)_  
+_(Продумать запрос ограничения по возрасту)_  
 Get Запрос.  
 Поля: 
 * userId: String - выданный при регистрации Id пользователя по которому необходимо получить информацию. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям.
@@ -146,7 +147,7 @@ Get Запрос.
 
 http://site/api/v1/getStories?userId=12345&tocken=2341kja9ue3ijadsf
 
-**Ответ**
+**Ответ**  
 Поля: 
 * result : string- результат запроса. Значения success/failed
 * id : string- выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
@@ -162,44 +163,67 @@ http://site/api/v1/getStories?userId=12345&tocken=2341kja9ue3ijadsf
         "id": "storyId12345",
         "name": "StoryName",
         "authors": "Ivan, Petr, Sergey",
-        "coverUrl": "http://...",
+        "coverUrl": "http://..."
     }
     {
         "id": "storyId88888",
         "name": "StoryName2",
         "authors": "Petr, Galina",
-        "coverUrl": "http://...",
+        "coverUrl": "http://..."
     }
 }
 ```
 
+
+### Получение сказки: GetStory
+
+Получить сказку по ее Id  
+
+Get Запрос.  
+Поля: 
+* storyId: String - уникальный идентификатор сказки
+* tocken : String - секретный ключ доступа. (может пригодиться, если не все сказки можно будет получать. Авторские права или приватные сказки, пока не знаю зачем нужно). 
+
+http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
+
+**Ответ**  
+Поля: 
+* result : string- результат запроса. Значения success/failed
+* id : string- выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
+* name: string- название сказки
+* authors: string - список авторов через запятую (для обложки)
+* coverUrl: string - ссылка на файл обложки
+
+```
+{
+    "result": "success",
+    "error": ""
+    {
+        "id": "12345abcd"
+        "name": "StoryName"
+        "authors": "Ivan, Petr, Sergey",
+        "coverUrl": "http://...",
+        "location" : {
+            "id" : "1111aaaa",
+            "imageUrl" : "http://...", 
+            "description" : "Эта поучительная история..."
+        }
+        "SentencesOfTales" : {
+            "sentence" : {
+                id: string
+                talesId: string
+                step: int (1..8 или больше)
+                content: string
+                contentType: ContentType
+            }
+        }
+    }
+
 # Не разобранное. Не смотреть. 
 
-GetStory
-
-Stories(Сказки)
----
-id: string
-name: string
-authors: string (через запятую)
-coverUrl: string
-location: Location
 
 GetLocations
 
-id: string
-imageUrl: string
-description: string
-
-
----
-SentencesOfTales
----
-id: string
-talesId: string
-step: int (1..8 или больше)
-content: string
-contentType: ContentType (text, picture, sound, video, ...)
 
 ---
 enum ContentType {
