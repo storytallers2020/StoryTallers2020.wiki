@@ -46,7 +46,7 @@ Post запрос.
     "result": "success",
     "login": "uniqueLogin",
     "id": "123456789",
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "tocken": "231423rafq32r398gfds09dfg83l125",
     "error": ""
 }
 ```
@@ -74,7 +74,7 @@ http://site/api/v1/login?login=uniqueLogin&pass=myPass
     "login": "uniqueLogin",
     "nickName": "Ivan",
     "id": "123456789",
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "tocken": "231423rafq32r398gfds09dfg83l125",
     "error": ""
 }
 ```
@@ -100,8 +100,8 @@ http://site/api/v1/getuserdata?userId=12345&tocken=2341kja9ue3ijadsf
     "result": "success",
     "nickName": "Ivan",
     "id": "123456789",
-    "tocken": "231423rafq32r398gfds09dfg83l125"
-   "error": ""
+    "tocken": "231423rafq32r398gfds09dfg83l125",
+    "error": ""
 }
 ```
 
@@ -123,7 +123,7 @@ http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
 ```
 {
     "result": "success",
-    "error": ""
+    "error": "",
     {
         "nickName": "Ivan",
         "id": "123456789",
@@ -158,13 +158,13 @@ http://site/api/v1/getStories?userId=12345&tocken=2341kja9ue3ijadsf
 ```
 {
     "result": "success",
-    "error": ""
+    "error": "",
     {
         "id": "storyId12345",
         "name": "StoryName",
         "authors": "Ivan, Petr, Sergey",
         "coverUrl": "http://..."
-    }
+    },
     {
         "id": "storyId88888",
         "name": "StoryName2",
@@ -200,6 +200,10 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
 * SentencesOfTales - список предложений сказки
   * sentence - предложение сказки
     * id : string - уникальный идентификатор предложения
+    * character - Персонаж
+      * id : string - уникальный идентификатор персонажа
+      * name : string - имя персонажа
+      * avatarUrl - адрес картинки аватара персонажа
     * step: int - шаг в игре (номер предложения в тексте)
     * content : string - содержимое предложения. На первом этапе текст, на втором может быть адрес картинки, звука или видео
     * contentType : string - тип содержимого.   text, picture, sound, video  
@@ -207,17 +211,17 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
 ```
 {
     "result": "success",
-    "error": ""
+    "error": "",
     {
-        "id": "12345abcd"
-        "name": "StoryName"
+        "id": "12345abcd",
+        "name": "StoryName",
         "authors": "Ivan, Petr, Sergey",
         "coverUrl": "http://...",
         "location" : {
             "id" : "1111aaaa",
             "imageUrl" : "http://...", 
             "description" : "Эта поучительная история..."
-        }
+        },
         "SentencesOfTales" : {
             "sentence" : {
                 "id": "2222ab",
@@ -229,7 +233,7 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
                 "step" : 1,
                 "content" : "Жила была жадная девочка...",
                 "contentType" : "text"
-            }
+            },
             "sentence" : {
                 "id": "33322ab"
                 "character": {
@@ -237,18 +241,52 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
                     "name": "Девочка",
                     "avatarUrl" : "http://..." 
                 },
-                "step" : 2
-                "content" : "И вовсе я не жадная"
+                "step" : 2,
+                "content" : "И вовсе я не жадная",
                 "contentType" : "text"
-            }
+            },
             ...
         }
     }
+}
+
+### Получить список локаций GetLocations  
+
+Получить списка локаций
+
+Get Запрос.  
+Поля: 
+* tocken : String - секретный ключ доступа. (может пригодиться, для ограничения по возрасту, что бы не показывать детям взрослый контент )
+
+http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
+
+**Ответ**  
+Поля: 
+
+* location - параметры локации
+  * id : string - уникальный идентификатор локации
+  * imageUrl : string - адрес картинки локации
+  * description : string - описание сказки
+
+{
+    "location" : {
+        "id" : "12345ghjk",
+        "imageUrl" : "http://...",
+        "description" : "Заброшенный дом в глухом лесу"
+    }
+    "location" : {
+        "id" : "4534klkf",
+        "imageUrl" : "http://...",
+        "description" : "Страна гномов и эльфов"
+    }
+    ...
+}
+
 
 # Не разобранное. Не смотреть. 
 
-GetLocations  
-AddStory  
-AddSentence  
-UpdateStory  
-UpdateSentence  
+
+Добавить сказку AddStory  
+Добавить предложение AddSentence  
+Обновить данные сказки UpdateStory  
+Обновить данные предложения UpdateSentence  
