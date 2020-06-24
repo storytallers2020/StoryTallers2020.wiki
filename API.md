@@ -195,6 +195,7 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
 * coverUrl: string - ссылка на файл обложки
 * location - параметры локации
   * id : string - уникальный идентификатор локации
+  * name: string - имя локации
   * imageUrl : string - адрес картинки локации
   * description : string - описание сказки
 * SentencesOfTales - список предложений сказки
@@ -219,6 +220,7 @@ http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
         "coverUrl": "http://...",
         "location" : {
             "id" : "1111aaaa",
+            "name" : "Старый дом",
             "imageUrl" : "http://...", 
             "description" : "Эта поучительная история..."
         },
@@ -266,6 +268,7 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
 
 * location - параметры локации
   * id : string - уникальный идентификатор локации
+  * name : string - имя персонажа
   * imageUrl : string - адрес картинки локации
   * description : string - описание сказки
 
@@ -273,11 +276,13 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
 {
     "location" : {
         "id" : "12345ghjk",
+        "name" : "Старый дом",
         "imageUrl" : "http://...",
         "description" : "Заброшенный дом в глухом лесу"
     }
     "location" : {
         "id" : "4534klkf",
+        "name" : "Деревня Смурфиков",
         "imageUrl" : "http://...",
         "description" : "Страна гномов и эльфов"
     }
