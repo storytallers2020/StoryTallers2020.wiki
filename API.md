@@ -360,8 +360,81 @@ Post запрос.
     "error": ""
 }
 ```
+### Добавить предложение: AddSentence  
+**Запрос**  
+Post запрос.  
+Поля: 
+* storyId: Long - id сказки
+* characterId: Long - id персонажа
+* step: Int - номер предложения (шага) в сказке
+* content: String - содержимое предложения (текст, Url картинки, Url другого типа в зависимости от contentType)
+* contentType: String - (Text, Image, Sound, Video) Тип содержимого предложения (текст, картинка, звук, видео, ...)
+* userId: Long - id пользователя для проверки права обновлять предлоежние в сказке. 
+* tocken : String - секретный ключ доступа. 
 
-# Не готовые запросы. 
- 
-Добавить предложение AddSentence  
-Обновить данные предложения UpdateSentence  
+```
+{
+    "storyId": 54321,
+    "characterId": 44556677,
+    "step": 2,
+    "content": "Жили были старик со старухой.",
+    "contentType": "Text"
+    "userId" : 12345
+    "tocken": "231423rafq32r398gfds09dfg83l125"
+}
+```
+
+**Ответ**  
+Поля: 
+* result : String - результат запроса. Значения success/failed
+* id : String - Выданное id предложения
+* error : string - описание ошибки в случае, если результат failed. Например, "В сказке уже есть шаг 2".  
+
+```
+{
+    "result": "success",
+    "id": 12345,
+    "error": ""
+}
+```
+
+### Обновить данные предложения: UpdateSentence 
+
+**Запрос**  
+Post запрос.  
+Поля: 
+* id: Long - id предложения
+* storyId: Long - id сказки
+* characterId: Long - id персонажа
+* step: Int - номер предложения (шага) в сказке
+* content: String - содержимое предложения (текст, Url картинки, Url другого типа в зависимости от contentType)
+* contentType: String - (Text, Image, Sound, Video) Тип содержимого предложения (текст, картинка, звук, видео, ...)
+* userId: Long - id пользователя для проверки права обновлять предлоежние в сказке. 
+* tocken : String - секретный ключ доступа. 
+
+```
+{
+    "id": 111222333,
+    "storyId": 54321,
+    "characterId": 44556677,
+    "step": 2,
+    "content": "Жили были старик со старухой.",
+    "contentType": "Text"
+    "userId" : 12345
+    "tocken": "231423rafq32r398gfds09dfg83l125"
+}
+```
+
+**Ответ**  
+Поля: 
+* result : String - результат запроса. Значения success/failed
+* id : String - id предложения
+* error : string - описание ошибки в случае, если результат failed. Например, "У Вас нет права редактировать эту сказку".  
+
+```
+{
+    "result": "success",
+    "id": 12345,
+    "error": ""
+}
+```
