@@ -135,6 +135,64 @@ http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
 }
 ```
 ## Сказка
+### Описание сущностей
+
+* Story - Сказка. Сущность содержащая сказку (ключевой объект игры)
+* Location - Локация. Сущность содержащая фон, на котором проходит игра
+* Cover - Обложка. Сущность содержащая картинку обложки сказки
+* SentenceOfTale - Предложение. Сущность содержащая одно предложение из сказки. Содержит Игрока, Текст предложения и номер хода.
+* Player - Игрок. Сущность содержащая игрока. Игроки ходят по очереди. В каждом предложении сохраняется кто его делал.
+* Character - Герой. Сущность содержащая героя. Каждый игрок при начале игры выбирает себе героя. Герой имеет имя и аватарку
+
+```
+data class Story (
+    val id: Long,
+    var name: String,
+    var authors: String,
+    var coverUrl: String,
+    var location: Location?,
+    var sentences: List<SentenceOfTale>?
+)
+
+data class Location(
+    val id: Long,
+    val name: String,
+    val imageUrl: String,
+    val imageForRecycler: String,
+    val descriptions: String
+)
+
+data class Cover(
+    val id: Long,
+    val name: String,
+    val imageUrl: String,
+    val imagePreview: String
+)
+
+data class SentenceOfTale (
+    val id: Long,
+    val player: Player?,
+    val step: Int,
+    val content: String,
+    val contentType: ContentTypeEnum
+)
+
+data class Player (
+    val id: Long,
+    val name: String,
+    val character: Character?
+)
+
+data class Character(
+    val id: Long,
+    val name: String,
+    val avatarUrl: String,
+    val avatarUrlSelected: String
+)
+
+```
+
+
 
 ### Получение списка сказок: GetStories
 
