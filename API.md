@@ -134,6 +134,7 @@ http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
     }
 }
 ```
+## Сказка
 
 ### Получение списка сказок: GetStories
 
