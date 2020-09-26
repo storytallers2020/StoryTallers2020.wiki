@@ -38,7 +38,7 @@ Post запрос.
 * result : String - результат запроса. Значения success/failed
 * login : String - логин пользователя из запроса
 * id : Long- выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* tocken : String - секретный ключ доступа. Будет использоваться для получения своих данных.
+* token : String - секретный ключ доступа. Будет использоваться для получения своих данных.
 * error : string - описание ошибки в случае, если результат failed. Например, "Пользователь с таким логином уже существует".  
 
 ```
@@ -46,7 +46,7 @@ Post запрос.
     "result": "success",
     "login": "uniqueLogin",
     "id": 123456789,
-    "tocken": "231423rafq32r398gfds09dfg83l125",
+    "token": "231423rafq32r398gfds09dfg83l125",
     "error": ""
 }
 ```
@@ -65,7 +65,7 @@ http://site/api/v1/login?login=uniqueLogin&pass=myPass
 * login : String - логин пользователя из запроса
 * nickName: string - Имя пользователя, под которым он будет виден себе и другим игрокам в системе (не персонаж)
 * id : Long - выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* tocken : String - секретный ключ доступа. Будет использоваться для получения своих данных.
+* token : String - секретный ключ доступа. Будет использоваться для получения своих данных.
 * error : string - описание ошибки в случае, если результат failed. Например, "Неверное имя пользователя или пароль".  
 
 ```
@@ -74,7 +74,7 @@ http://site/api/v1/login?login=uniqueLogin&pass=myPass
     "login": "uniqueLogin",
     "nickName": "Ivan",
     "id": 123456789,
-    "tocken": "231423rafq32r398gfds09dfg83l125",
+    "token": "231423rafq32r398gfds09dfg83l125",
     "error": ""
 }
 ```
@@ -84,23 +84,23 @@ http://site/api/v1/login?login=uniqueLogin&pass=myPass
 Get Запрос.  
 Поля: 
 * userId: Long- выданный при регистрации Id пользователя по которому необходимо получить информацию. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* tocken : String - секретный ключ доступа. 
+* token : String - секретный ключ доступа. 
 
-http://site/api/v1/getuserdata?userId=12345&tocken=2341kja9ue3ijadsf
+http://site/api/v1/getuserdata?userId=12345&token=2341kja9ue3ijadsf
 
 **Ответ**  
 Поля: 
 * result : String - результат запроса. Значения success/failed
 * nickName: string - Имя пользователя, под которым он будет виден себе и другим игрокам в системе (не персонаж)
 * id : Long - выданный при регистрации Id пользователя. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* tocken : String - секретный ключ доступа. Будет использоваться для получения своих данных.
+* token : String - секретный ключ доступа. Будет использоваться для получения своих данных.
 
 ```
 {
     "result": "success",
     "nickName": "Ivan",
     "id": 123456789,
-    "tocken": "231423rafq32r398gfds09dfg83l125",
+    "token": "231423rafq32r398gfds09dfg83l125",
     "error": ""
 }
 ```
@@ -110,9 +110,9 @@ http://site/api/v1/getuserdata?userId=12345&tocken=2341kja9ue3ijadsf
 Get Запрос.  
 Поля: 
 * userId: Long - выданный при регистрации Id пользователя по которому необходимо получить информацию. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям
-* tocken : String - секретный ключ доступа. 
+* token : String - секретный ключ доступа. 
 
-http://site/api/v1/getFriends?userId=12345&tocken=2341kja9ue3ijadsf
+http://site/api/v1/getFriends?userId=12345&token=2341kja9ue3ijadsf
 
 **Ответ**  
 Поля: 
@@ -202,9 +202,9 @@ _(Продумать запрос ограничения по возрасту)_
 Get Запрос.  
 Поля: 
 * userId: Long - выданный при регистрации Id пользователя по которому необходимо получить информацию. По этому Id можно запрашивать информацию не только по себе, но и по другим пользователям.
-* tocken : String - секретный ключ доступа. 
+* token : String - секретный ключ доступа. 
 
-http://site/api/v1/getStories?userId=12345&tocken=2341kja9ue3ijadsf
+http://site/api/v1/getStories?userId=12345&token=2341kja9ue3ijadsf
 
 **Ответ**  
 Поля: 
@@ -241,9 +241,9 @@ http://site/api/v1/getStories?userId=12345&tocken=2341kja9ue3ijadsf
 Get Запрос.  
 Поля: 
 * storyId: Long - уникальный идентификатор сказки
-* tocken : String - секретный ключ доступа. (может пригодиться, если не все сказки можно будет получать. Авторские права или приватные сказки, пока не знаю зачем нужно). 
+* token : String - секретный ключ доступа. (может пригодиться, если не все сказки можно будет получать. Авторские права или приватные сказки, пока не знаю зачем нужно). 
 
-http://site/api/v1/getStory?storyId=12345abcd&tocken=2341kja9ue3ijadsf
+http://site/api/v1/getStory?storyId=12345abcd&token=2341kja9ue3ijadsf
 
 **Ответ**  
 _Примечание:_ В процессе разработки сказки добавилась сущность Игрок. Именно она содержит сущность герой.
@@ -269,7 +269,8 @@ Player (
 * location - параметры локации
   * id : Long - уникальный идентификатор локации
   * name: string - имя локации
-  * imageUrl : string - адрес картинки локации
+  * imageUrl : string - адрес fullscreen картинки локации
+  * imageForRecycler : string - адрес картинки локации (маленькая, квадратная с закругленными краями)
   * description : string - описание сказки
 * SentencesOfTales - список предложений сказки
   * sentence - предложение сказки
@@ -294,7 +295,8 @@ Player (
         "location" : {
             "id" : 1111,
             "name" : "Старый дом",
-            "imageUrl" : "http://...", 
+            "imageUrl" : "http://...",
+            "imageForRecycler" : "http://...",
             "description" : "Эта поучительная история..."
         },
         "SentencesOfTales" : {
@@ -332,9 +334,9 @@ Player (
 
 Get Запрос.  
 Поля: 
-* tocken : String - секретный ключ доступа. (может пригодиться, для ограничения по возрасту, что бы не показывать детям взрослый контент )
+* token : String - секретный ключ доступа. (может пригодиться, для ограничения по возрасту, что бы не показывать детям взрослый контент )
 
-http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
+http://site/api/v1/getLocations?token=2341kja9ue3ijadsf
 
 **Ответ**  
 Поля: 
@@ -342,7 +344,8 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
 * location - параметры локации
   * id : Long - уникальный идентификатор локации
   * name : string - имя персонажа
-  * imageUrl : string - адрес картинки локации
+  * imageUrl : string - адрес fullscreen картинки локации
+  * imageForRecycler : string - адрес картинки локации (маленькая, квадратная с закругленными краями)
   * description : string - описание сказки
 
 ```
@@ -351,12 +354,14 @@ http://site/api/v1/getLocations?tocken=2341kja9ue3ijadsf
         "id" : 12345,
         "name" : "Старый дом",
         "imageUrl" : "http://...",
+        "imageForRecycler" : "http://...",
         "description" : "Заброшенный дом в глухом лесу"
     }
     "location" : {
         "id" : 4534,
         "name" : "Деревня Смурфиков",
         "imageUrl" : "http://...",
+        "imageForRecycler" : "http://...",
         "description" : "Страна гномов и эльфов"
     }
     ...
@@ -372,7 +377,7 @@ Post запрос.
 * coverUrl: string - Url картинки обложки. При добавлении скорее всего будет пустым.
 * locationId: Long - id локации. При добавлении скорее всего будет 0.
 * userId: Long - id пользователя для, который создает сказку. 
-* tocken : String - секретный ключ доступа.
+* token : String - секретный ключ доступа.
 
 ```
 {
@@ -381,7 +386,7 @@ Post запрос.
     "coverUrl": "",
     "locationId": 12345,
     "userId": 11111122223333
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "token": "231423rafq32r398gfds09dfg83l125"
 }
 ```
 
@@ -411,7 +416,7 @@ Post запрос.
 * coverUrl: string - Url картинки обложки
 * locationId: Long - id локации
 * userId: Long - id пользователя для проверки права обновлять сказку. 
-* tocken : String - секретный ключ доступа.
+* token : String - секретный ключ доступа.
 
 ```
 {
@@ -421,7 +426,7 @@ Post запрос.
     "coverUrl": "http://...",
     "locationId": 112255,
     "userId": 11111122223333
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "token": "231423rafq32r398gfds09dfg83l125"
 }
 ```
 
@@ -447,8 +452,8 @@ Post запрос.
 * step: Int - номер предложения (шага) в сказке
 * content: String - содержимое предложения (текст, Url картинки, Url другого типа в зависимости от contentType)
 * contentType: String - (Text, Image, Sound, Video) Тип содержимого предложения (текст, картинка, звук, видео, ...)
-* userId: Long - id пользователя для проверки права обновлять предлоежние в сказке. 
-* tocken : String - секретный ключ доступа. 
+* userId: Long - id пользователя для проверки права обновлять предложение в сказке. 
+* token : String - секретный ключ доступа. 
 
 ```
 {
@@ -458,7 +463,7 @@ Post запрос.
     "content": "Жили были старик со старухой.",
     "contentType": "Text"
     "userId" : 12345
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "token": "231423rafq32r398gfds09dfg83l125"
 }
 ```
 
@@ -487,8 +492,8 @@ Post запрос.
 * step: Int - номер предложения (шага) в сказке
 * content: String - содержимое предложения (текст, Url картинки, Url другого типа в зависимости от contentType)
 * contentType: String - (Text, Image, Sound, Video) Тип содержимого предложения (текст, картинка, звук, видео, ...)
-* userId: Long - id пользователя для проверки права обновлять предлоежние в сказке. 
-* tocken : String - секретный ключ доступа. 
+* userId: Long - id пользователя для проверки права обновлять предложение в сказке. 
+* token : String - секретный ключ доступа. 
 
 ```
 {
@@ -499,7 +504,7 @@ Post запрос.
     "content": "Жили были старик со старухой.",
     "contentType": "Text"
     "userId" : 12345
-    "tocken": "231423rafq32r398gfds09dfg83l125"
+    "token": "231423rafq32r398gfds09dfg83l125"
 }
 ```
 
